@@ -1,0 +1,28 @@
+---
+- name: Deploy Online Examination System to Kubernetes
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Ensure k8s directory exists
+      file:
+        path: ./k8s
+        state: directory
+
+    - name: Apply MySQL Deployment
+      command: kubectl apply -f ../k8s/mysql-deployment.yaml
+
+    - name: Apply Backend Deployment
+      command: kubectl apply -f ../k8s/backend-deployment.yaml
+
+    - name: Apply Frontend Deployment
+      command: kubectl apply -f ../k8s/frontend-deployment.yaml
+
+    - name: Verify Deployments
+      command: kubectl get pods
+      register: pod_status
+
+    - name: Show Pod Status
+      debug:
+        var: pod_status.stdout_lines
