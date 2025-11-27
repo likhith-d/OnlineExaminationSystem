@@ -7,22 +7,6 @@ spec:
   selector:
     matchLabels:
       app: backend
-  template:
-    metadata:
-      labels:
-        app: backend
-    spec:
-      containers:
-        - name: backend
-          # REPLACE 'your-docker-username' with your actual Docker Hub username
-          image: your-docker-username/oes-backend:latest
-          imagePullPolicy: Always
-          ports:
-            - containerPort: 8080
-          env:
-            - name: SPRING_DATASOURCE_URL
-              value: "jdbc:mysql://mysql:3306/exam_db?createDatabaseIfNotExist=true"
-            - name: SPRING_DATASOURCE_USERNAME
               value: "root"
             - name: SPRING_DATASOURCE_PASSWORD
               value: "abcd1234"
